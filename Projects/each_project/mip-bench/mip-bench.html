@@ -420,17 +420,18 @@ gtag('config', 'G-3THLGK2G1N', { 'anonymize_ip': true});
       meaning its target concepts, how those concepts relate, and where the slide's scope ends.
     </p>
     <p>
-      The benchmark contains <strong>1,117 slides from 23 medical imaging lectures spanning 15 scientific domains</strong>. Each slide is paired
-      with a structured concept graph derived from the slide and the instructor's narration.
+      The public v1.0 release contains <strong>1,117 slides from 23 medical imaging lectures</strong>, each paired with a structured concept graph
+      derived from the slide and the instructor's narration. The next version, in preparation for <strong>ICML 2027</strong>, adds a 951-slide graduate
+      course as the primary set, evaluates <strong>15 VLMs</strong> (2B&ndash;122B, open and closed), and anchors scores to an expert human panel
+      under a pre-registered analysis plan.
     </p>
   </div>
 
   <div class="stat-grid">
-    <div class="stat-card"><div class="num">1,117</div><div class="lbl">annotated slides</div></div>
-    <div class="stat-card"><div class="num">23</div><div class="lbl">lectures &middot; 15 domains</div></div>
-    <div class="stat-card"><div class="num">3,712</div><div class="lbl">concept nodes</div></div>
-    <div class="stat-card"><div class="num">12,419</div><div class="lbl">co-occurrence edges</div></div>
-    <div class="stat-card"><div class="num">5</div><div class="lbl">open-weight VLMs (7B&ndash;40B)</div></div>
+    <div class="stat-card"><div class="num">1,117</div><div class="lbl">annotated slides (v1.0)</div></div>
+    <div class="stat-card"><div class="num">23</div><div class="lbl">lectures (v1.0)</div></div>
+    <div class="stat-card"><div class="num">951</div><div class="lbl">graduate slides (next version)</div></div>
+    <div class="stat-card"><div class="num">15</div><div class="lbl">VLMs evaluated (next version)</div></div>
   </div>
 
   <h2 class="section-title">🏗️ Benchmark Design</h2>
@@ -476,12 +477,11 @@ gtag('config', 'G-3THLGK2G1N', { 'anonymize_ip': true});
     </tbody>
   </table>
   </div>
-  <p class="note">Clean test split (n = 183 slides for models, 50 slides for the human study).</p>
+  <p class="note">v1.0 results. Clean test split (n = 183 slides for models, 50 slides for the human study); model and human rows use different slide sets.</p>
 
   <ul>
-    <li><strong>No VLM reaches human-level grounding:</strong> the best model scores IGS = 0.642 against a pooled human IGS of 0.690.</li>
-    <li><strong>A consistent scope&ndash;concept gap:</strong> all five VLMs score higher on Scope Fidelity than on Concept Recall (+0.10 to +0.14).
-    They identify the topic of a slide without explicitly grounding its concepts. Human annotators show no such gap (&minus;0.006).</li>
+    <li><strong>Models approach human readers on the same slides:</strong> on the 50 human-study slides the best model scores IGS = 0.675 against a pooled human 0.690 (Wilcoxon p = 0.56).</li>
+    <li><strong>A judge-measured scope&ndash;concept gap:</strong> all five VLMs score higher on Scope Fidelity than on Concept Recall (+0.10 to +0.14), while human annotators show no such gap (&minus;0.006). The next version tests whether this gap survives judge-bias controls.</li>
     <li><strong>Scale does not buy grounding:</strong> the 7B model matches or beats the 40B model.</li>
   </ul>
 
@@ -489,7 +489,6 @@ gtag('config', 'G-3THLGK2G1N', { 'anonymize_ip': true});
   <ul>
     <li>A benchmark for <strong>instructional intent</strong>, not just visual or semantic correctness, in medical imaging lectures.</li>
     <li>The <strong>Instructional Grounding Score</strong>, validated against a graph-based metric, a second LLM judge, and human ratings.</li>
-    <li>A curriculum knowledge graph with <strong>3,712 concept nodes and 12,419 co-occurrence edges</strong>.</li>
     <li>Public release of benchmark splits, annotations, model outputs, and evaluation protocols on GitHub and Hugging Face.</li>
   </ul>
 

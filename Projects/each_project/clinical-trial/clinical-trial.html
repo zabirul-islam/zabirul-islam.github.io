@@ -426,8 +426,8 @@ gtag('config', 'G-3THLGK2G1N', { 'anonymize_ip': true});
     <div class="stat-card"><div class="num">114</div><div class="lbl">onboarding cases</div></div>
     <div class="stat-card"><div class="num">6</div><div class="lbl">model families</div></div>
     <div class="stat-card"><div class="num">0 / 684</div><div class="lbl">lexical cross-trial leaks</div></div>
-    <div class="stat-card"><div class="num">1.3&ndash;1.8%</div><div class="lbl">semantic leakage (structural)</div></div>
-    <div class="stat-card"><div class="num">50.9&ndash;59.0%</div><div class="lbl">semantic leakage (RAG baselines)</div></div>
+    <div class="stat-card"><div class="num">3.1%</div><div class="lbl">flagged, single-trial systems</div></div>
+    <div class="stat-card"><div class="num">50.0&ndash;59.0%</div><div class="lbl">flagged, multi-trial baselines</div></div>
   </div>
 
   <h2 class="section-title">🏗️ Pipeline Architecture</h2>
@@ -458,16 +458,15 @@ gtag('config', 'G-3THLGK2G1N', { 'anonymize_ip': true});
     </tbody>
   </table>
   </div>
-  <p>Manual review of the 12 consensus-flagged cases found <strong>eight genuine paraphrased cross-trial errors</strong>. The remainder were
-  mixed-attribution errors or judge over-flags.</p>
+  <p>Author review of the 12 flagged generations confirmed <strong>none</strong> as cross-trial content; the lexical upper 95% bound is 0.54%.</p>
 
   <h2 class="section-title">📊 Why Structure Matters: Baselines</h2>
   <p>Standard mitigation strategies were compared against structural single-trial control:</p>
   <div class="results-grid">
     <div class="result-item">
       <img src="fig2_baseline_leak.png" class="result-image" alt="Cross-trial leakage by system">
-      <p><strong>Figure 2:</strong> Multi-trial RAG, prompt-only guarding, and citation enforcement leak at 50.9&ndash;59.0% (semantic consensus).
-      Structural single-trial systems stay at 1.3&ndash;1.8%.</p>
+      <p><strong>Figure 2:</strong> Under the same semantic judge, multi-trial RAG, prompt-only guarding, and citation enforcement were flagged in 50.0&ndash;59.0% of generations;
+      systems that pass the generator one trial's text were flagged in 3.1%.</p>
     </div>
     <div class="result-item">
       <img src="fig3_taxonomy.png" class="result-image" alt="Failure taxonomy by system">
@@ -476,10 +475,11 @@ gtag('config', 'G-3THLGK2G1N', { 'anonymize_ip': true});
     </div>
   </div>
 
-  <h2 class="section-title">🛡️ Claim-Level NLI Verification</h2>
+  <h2 class="section-title">🩺 Clinician Review</h2>
   <p>
-    A claim-level <strong>DeBERTa NLI verifier</strong> redacts a claim when a non-selected trial entails it better than the selected trial.
-    It removed <strong>all eight manually confirmed semantic leaks</strong> at a <strong>15.1% per-claim utility cost</strong>.
+    A blinded physician rated 40 answers: 30 eligibility verdicts were correct, and all 9 potentially harmful answers wrongly said
+    &ldquo;possibly eligible.&rdquo; LLM judges agreed poorly with the physician (&kappa; = 0.07&ndash;0.11), so automated judges alone are not
+    a sufficient safety check for this task.
   </p>
   <div style="text-align: center; margin: 2rem 0;">
     <img src="fig4_frontier.png" class="img-fluid" style="max-width: 650px;" alt="Safety-utility frontier">
@@ -489,14 +489,14 @@ gtag('config', 'G-3THLGK2G1N', { 'anonymize_ip': true});
   <h2 class="section-title">🚀 Key Contributions</h2>
   <ul>
     <li>A <strong>trial-first, single-context</strong> design that makes cross-trial contamination a structural impossibility at the retrieval layer, with explicit abstention.</li>
-    <li>A multi-detector audit (lexical and dual-LLM semantic consensus) with manual adjudication across six model families.</li>
+    <li>A multi-detector audit (lexical and LLM-judge semantic) with manual adjudication across six model families.</li>
     <li>Evidence that prompt-based and citation-based mitigations do not close the leak channel, while structural control does.</li>
-    <li>A claim-level NLI verifier that removes the remaining genuine leaks at a quantified utility cost.</li>
+    <li>A physician review showing where LLM judges and a clinician disagree on eligibility.</li>
   </ul>
 
   <h2 class="section-title">📝 Citation</h2>
   <pre style="background:#f8f9fa; padding:1rem; border-radius:8px;">@unpublished{islam2026structural,
-  title  = {Structural Safety of AI for Patient Onboarding in Clinical Trials Using a Grounded Pipeline},
+  title  = {Structural Safety and Clinician Review of Patient-Facing AI for Clinical Trial Onboarding},
   author = {Islam, Md Zabirul and Pucar, Darko and Whitlow, Christopher and Liu, Chi and Wang, Ge},
   note   = {Manuscript in preparation},
   year   = {2026}
